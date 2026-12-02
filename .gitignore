@@ -1,24 +1,14 @@
-# Credenciales reales (solo se versiona .env.example)
 .env
 *.env
-!.env.example
-
-# Logs, capturas y bases de datos locales
-*.log
-*.json
+-p servicios/wazuh/{config/wazuh_cluster,config/wazuh_indexer,config/wazuh_dashboard,rules,lists} servicios/glpi/agent scripts docs evidencias/{capturas,csv} objetivos/{01-inventario-glpi,02-matriz-criticidad,03-syscollector-vulnerabilidades,04-politica-lista-blanca,05-postura-hardening-10-controles,06-excelencia-cdb-dashboard-moviles,07-incidente-simulado-mttd-mttr}.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.raw
+*.mem
 *.pcap
-*.pcapng
+*.log
 logs/
 data/
 volumes/
-
-# Llaves y certificados privados
-*.key
-*.pem
-*.p12
-*.pfx
-
-# Archivos temporales del sistema
-.DS_Store
-*.swp
-*~
