@@ -1,26 +1,24 @@
 services:
   glpi_db:
-    build: { context: ., dockerfile: Dockerfile.db }
-    container_name: istmo-glpi-db
-    hostname: glpi_db
+    image: mariadb:10.11
+    container_name: glpi_db
     restart: unless-stopped
-    command: --innodb-buffer-pool-size=128M --max-connections=50
     environment:
-      - MARIADB_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
-      - MARIADB_DATABASE=${MYSQL_DATABASE:-glpidb}
-      - MARIADB_USER=${MYSQL_USER:-glpiuser}
-      - MARIADB_PASSWORD=${MYSQL_PASSWORD}
-    volumes: [ "glpi_db_data:/var/lib/mysql" ]
-    networks: [ "istmo_soc_net" ]
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-RootGlpi2026!}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-glpidb}
+      - MYSQL_USER=${MYSQL_USER:-glpiuser}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-GlpiPass2026!}
+    volumes:
+      - glpi_db_data:/var/lib/mysql
   glpi_app:
-    build: { context: ., dockerfile: Dockerfile.glpi }
-    container_name: istmo-glpi-app
-    hostname: glpi_app
+    build: .
+    image: istmo-soc/glpi:10.0.16
+    container_name: glpi_app
     restart: unless-stopped
-    depends_on: [ "glpi_db" ]
-    ports: [ "${GLPI_PORT:-8088}:80" ]
-    environment: [ "TIMEZONE=America/Panama" ]
-    volumes: [ "glpi_html:/var/www/html/glpi" ]
-    networks: [ "istmo_soc_net" ]
-volumes: { glpi_db_data: {}, glpi_html: {} }
-networks: { istmo_soc_net: { external: true } }
+    ports: ["8088:80"]
+    depends_on: [glpi_db]
+    volumes:
+      - glpi_app_data:/var/www/html/glpi
+volumes:
+  glpi_db_data:
+  glpi_app_data:

@@ -1,14 +1,12 @@
 .env
 *.env
--p servicios/wazuh/{config/wazuh_cluster,config/wazuh_indexer,config/wazuh_dashboard,rules,lists} servicios/glpi/agent scripts docs evidencias/{capturas,csv} objetivos/{01-inventario-glpi,02-matriz-criticidad,03-syscollector-vulnerabilidades,04-politica-lista-blanca,05-postura-hardening-10-controles,06-excelencia-cdb-dashboard-moviles,07-incidente-simulado-mttd-mttr}.env.example
-*.pem
+!*.env.example
 *.key
-*.crt
-*.p12
+*.pem
 *.raw
 *.mem
 *.pcap
+**/data/
+**/logs/
+**/volumes/
 *.log
-logs/
-data/
-volumes/
