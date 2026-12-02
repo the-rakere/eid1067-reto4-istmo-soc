@@ -6,7 +6,7 @@
 
 Ejecuta en **UBU-SOC (`10.10.10.20`)** para confirmar los binarios compilados `.cdb`, la carga en `ossec.conf` y que la **Regla `100401`** evalúa el campo `package`:
 
-    sudo docker exec single-node-wazuh.manager-1 ls -lh /var/ossec/etc/lists/software-prohibido* /var/ossec/etc/lists/dominios-mineria*
+    sudo docker exec single-node-wazuh.manager-1 ls -lh /var/ossec/etc/lists/
     sudo docker exec single-node-wazuh.manager-1 grep -E "software-prohibido|dominios-mineria" /var/ossec/etc/ossec.conf
     sudo docker exec single-node-wazuh.manager-1 sed -n '/<group name="reto4/,/<\/group>/p' /var/ossec/etc/rules/local_rules.xml
     sudo docker exec single-node-wazuh.manager-1 /var/ossec/bin/wazuh-analysisd -t
