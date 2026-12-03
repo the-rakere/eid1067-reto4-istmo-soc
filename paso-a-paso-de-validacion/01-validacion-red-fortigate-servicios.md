@@ -70,11 +70,17 @@ config log syslogd setting
     set source-ip "10.10.10.1"
 end
 ```
-**Comando en `UBU-SOC` (captura de 8 segundos):**
+**Comando en `UBU-SOC` (captura de 2 paquetes con salida inmediata `-l`):**
 ```bash
-sudo timeout 8 tcpdump -nn -i any udp port 514
+sudo tcpdump -nn -l -i ens33 -c 2 udp port 514
 ```
 **Resultado esperado en `UBU-SOC`:**
 ```text
-IP 10.10.10.1.514 > 10.10.10.20.514: SYSLOG local7.notice, length 312
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on ens33, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+22:07:03.898085 IP 10.10.10.1.22809 > 10.10.10.20.514: SYSLOG local7.notice, length: 530
+22:07:03.898086 IP 10.10.10.1.22809 > 10.10.10.20.514: SYSLOG local7.notice, length: 530
+2 packets captured
+2 packets received by filter
+0 packets dropped by kernel
 ```
