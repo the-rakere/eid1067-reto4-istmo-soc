@@ -67,9 +67,7 @@ show log syslogd setting
 config log syslogd setting
     set status enable
     set server "10.10.10.20"
-    set mode udp
-    set port 514
-    set facility local7
+    set source-ip "10.10.10.1"
 end
 ```
 **Comando en `UBU-SOC` (captura de 8 segundos):**
