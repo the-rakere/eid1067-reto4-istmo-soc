@@ -9,7 +9,9 @@
 ```bash
 systemctl show wazuh-agent -p Environment
 sudo ufw status verbose
-sudo lynis audit system --quick | grep -E "Hardening index|Tests performed"
+sudo lynis audit system --quick
+# O consulta instantánea del reporte generado:
+sudo grep -E "^hardening_index=|^lynis_tests_done=" /var/log/lynis-report.dat
 ```
 
 **Resultado esperado en `UBU-SOC`:**
