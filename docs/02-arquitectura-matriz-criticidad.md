@@ -4,29 +4,7 @@
 
 ## 1. Diagrama de Arquitectura Lógica ("Istmo SOC")
 
-                       [ INTERNET / WAN ]
-                                |
-                [ VMnet8 · NAT 192.168.234.0/24 ]
-                                |
-                                v
-               +---------------------------------+
-               | FORTIGATE-VM64 (10.10.10.1)     |
-               | port1 WAN | port2 LAN .1/24     |
-               | Syslog UDP/514 -> 10.10.10.20   |
-               +--------+---------------+--------+
-                        |               |
-         VMnet2 (10.10.10.0/24)         v VMnet3 (172.16.10.0/24)
-         LAN Producción                 DMZ Reservada
-                        |
-        +---------------+---------------+
-        |                               |
-        v                               v
-    +-----------------------+   +-------------------------------+
-    | WIN-SRV22 (.10.10)    |   | UBU-SOC (.10.20 · Ubuntu 24)  |
-    | • Win Server 2022     |   | • Wazuh 4.8.0 + Listas CDB    |
-    | • Wazuh + Sysmon64    |   | • GLPI 10.0.16 + MariaDB      |
-    | • GLPI Agent (:8088)  |   | • Reglas 100401–100403        |
-    +-----------------------+   +-------------------------------+
+![Arquitectura Lógica Istmo SOC](../evidencias/capturas/arquitectura-istmo-soc.png)
 
 ## 2. Matriz de Criticidad de Activos (CIA + Impacto al Negocio)
 Escala `1–4` (`Total = C + I + D + IN`, máx. `16`): **Crítico (`14–16`)**, **Alto (`11–13`)**, **Medio (`8–10`)**, **Bajo (`4–7`)**.
