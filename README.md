@@ -1,4 +1,4 @@
-# 🛡️ EID1067 – Reto 4: "¿Quién instaló eso?" (Instituto Universitario del Pacífico)
+# EID1067 – Reto 4: "¿Quién instaló eso?" (Instituto Universitario del Pacífico)
 
 ![Estado](https://img.shields.io/badge/Estado-Validado%20y%20Operativo-brightgreen)
 ![Marco](https://img.shields.io/badge/NIST%20CSF-2.0%20(Gobernar%20%26%20Identificar)-blue)
@@ -7,7 +7,7 @@
 
 ---
 
-## 📖 Contexto del Reto 4
+## Contexto del Reto 4
 
 * **Historia:** El **Instituto Universitario del Pacífico** tiene 3 sedes y nadie sabe con certeza cuántos equipos hay. La factura de electricidad del laboratorio subió **40 %** y los equipos se calientan de noche. Un docente encontró un programa desconocido consumiendo el **100 % del CPU**. El rector pregunta en el consejo: *"¿Cómo vamos a proteger lo que ni siquiera sabemos que tenemos?"*.
 * **Pregunta esencial:** *¿Cómo gobernar la seguridad de una organización que no conoce sus propios activos?*
@@ -16,15 +16,15 @@
 
 ---
 
-## 🚀 Comenzando
+## Comenzando
 
-### 📋 Pre-requisitos
-* **Hipervisor:** VMware Workstation con redes `VMnet8` (WAN), `VMnet2` (`10.10.10.0/24`, LAN) y `VMnet3` (`172.16.10.0/24`, DMZ).
-* **Perímetro:** FortiGate-VM `7.4.12` (`10.10.10.1`) enviando Syslog por `UDP/514` hacia `10.10.10.20`.
-* **Servidor SOC:** Ubuntu Server `24.04.5 LTS` (`UBU-SOC` – `10.10.10.20`) con Docker, Compose y `glpi-agent`.
-* **Servidor Monitoreado:** Windows Server `2022` (`WIN-SRV22` – `10.10.10.10`) con Wazuh Agent `4.8.0`, Sysmon y `glpi-agent`.
+### Pre-requisitos
+* **Hipervisor:** VMware Workstation con redes **`VMnet8` (NAT – `192.168.234.0/24`)** para salida WAN y **`VMnet2` (`10.10.10.0/24` – LAN Producción Sin DHCP)**.
+* **Perímetro:** `FortiGate-VM64` (`10.10.10.1`, `port1` WAN DHCP en `VMnet8`, `port2` LAN `.1/24` en `VMnet2`) reenviando Syslog por **`UDP/514` -> `10.10.10.20`**.
+* **Servidor SOC (`UBU-SOC` – `10.10.10.20`):** Ubuntu Server `24.04` con **Wazuh `4.8.0`** (`:1514` / `:443`) + Listas CDB + Reglas `100401`–`100404`, **GLPI `10.0.16`** (`:8088`) + **MariaDB `10.11`** y agentes locales.
+* **Servidor Monitoreado (`WIN-SRV22` – `10.10.10.10`):** Windows Server `2022` Standard con **Wazuh Agent `4.8.0`** (`-> :1514`) + **Sysmon64** y **GLPI Agent `1.21`** (`-> :8088`).
 
-### 🔧 Instalación y Despliegue
+### Instalación y Despliegue
 ```bash
 git clone [https://github.com/the-rakere/eid1067-reto4-istmo-soc.git](https://github.com/the-rakere/eid1067-reto4-istmo-soc.git)
 cd eid1067-reto4-istmo-soc
@@ -35,7 +35,7 @@ cp .env.example .env
 
 ---
 
-## 🎯 Objetivos Específicos y Trazabilidad Técnica
+## Objetivos Específicos y Trazabilidad Técnica
 
 | # | Objetivo Específico del Reto 4 | Implementación y Evidencia en el Repositorio |
 | :---: | :--- | :--- |
@@ -45,7 +45,7 @@ cp .env.example .env
 | **4** | Redactar una **política de uso aceptable y software autorizado** (lista blanca). | Normativa institucional **`POL-TI-004 v1.1`** con catálogo autorizado, prohibición P2P/minería y gobierno BYOD en [`docs/04-politica-uso-aceptable-whitelist.md`](./docs/04-politica-uso-aceptable-whitelist.md). |
 | **5** | Medir postura antes/después (**Wazuh SCA**, **Lynis**) y aplicar **10 controles priorizados** ($\ge +15\text{ pp}$). | Mejora oficial **Wazuh SCA**: **+33 pp** en `UBU-SOC` (`20 % -> 53 %`, Lynis `60 -> 68`) y **+25 pp** en `WIN-SRV22` (`31 % -> 56 %`) con [`scripts/`](./scripts/). |
 
-### 🎓 Resultados de Aprendizaje Demostrados
+### Resultados de Aprendizaje Demostrados
 * Clasificación justificada de activos de hardware, software y datos mediante matriz CIA e impacto institucional.
 * Correlación de hallazgos de vulnerabilidades (`syscollector` + Vulnerability Detection) priorizados por riesgo real y no solo por CVSS.
 * Redacción e implementación operativa de la política administrativa `POL-TI-004 v1.1` respaldada por controles técnicos.
@@ -53,7 +53,7 @@ cp .env.example .env
 
 ---
 
-## 🏆 Alcance Mínimo, Excelencia, Validación e Integración
+## Alcance Mínimo, Excelencia, Validación e Integración
 
 * **Alcance mínimo:** GLPI con 2 agentes (`UBU-SOC` y `WIN-SRV22`), matriz de criticidad ([`E2`](./docs/02-arquitectura-matriz-criticidad.md)), informe de vulnerabilidades ([`E4`](./docs/03-informe-postura-vulnerabilidades.md)), política ([`POL-TI-004 v1.1`](./docs/04-politica-uso-aceptable-whitelist.md)) y medición de postura antes/después.
 * **Alcance de excelencia:**
@@ -69,11 +69,11 @@ cp .env.example .env
 
 ---
 
-## ⚙️ Ejecutando las Pruebas (Demostración en Vivo)
+## Ejecutando las Pruebas (Demostración en Vivo)
 
 Secuencia operativa en **[`paso-a-paso-de-validacion/README.md`](./paso-a-paso-de-validacion/README.md)**:
 
-* **[Paso 01 – Red, FortiGate Syslog y Contenedores](./paso-a-paso-de-validacion/01-validacion-red-fortigate-servicios.md):** Red `10.10.10.0/24`, Syslog `UDP/514`, **5 contenedores** `Up` y **2 agentes** `Active`.
+* **[Paso 01 – Red, FortiGate Syslog y Contenedores](./paso-a-paso-de-validacion/01-validacion-red-fortigate-servicios.md):** Red `10.10.10.0/24` (`VMnet2`), Syslog `UDP/514`, **5 contenedores** `Up` y **2 agentes** `Active`.
 * **[Paso 02 – Inventario GLPI y Móviles BYOD](./paso-a-paso-de-validacion/02-validacion-inventario-glpi-y-moviles.md):** Sincronización de `UBU-SOC` y `WIN-SRV22` + 3 móviles BYOD.
 * **[Paso 03 – Syscollector y 151 CVEs por Riesgo](./paso-a-paso-de-validacion/03-validacion-syscollector-y-cves.md):** Inventario de paquetes y priorización $\text{Riesgo} = \text{CVSS} \times \text{Criticidad}$.
 * **[Paso 04 – Hardening (10 Controles) y Postura SCA / Lynis](./paso-a-paso-de-validacion/04-validacion-hardening-postura-sca.md):** Mejoras de **+33 pp** en Ubuntu (`Lynis 60 -> 68`) y **+25 pp** en Windows.
@@ -82,7 +82,7 @@ Secuencia operativa en **[`paso-a-paso-de-validacion/README.md`](./paso-a-paso-d
 
 ---
 
-## 📊 Evidencias de Línea Base (Wazuh SCA)
+## Evidencias de Línea Base (Wazuh SCA)
 
 ### Línea Base Ubuntu (`UBU-SOC` – `10.10.10.20`)
 ![Línea Base Ubuntu](./evidencias/capturas/linea-base-ubuntu.jpeg)
@@ -92,13 +92,13 @@ Secuencia operativa en **[`paso-a-paso-de-validacion/README.md`](./paso-a-paso-d
 
 ---
 
-## 📦 Entregables Documentales (`docs/` y `BITACORA.md`)
+## Entregables Documentales (`docs/` y `BITACORA.md`)
 * **Informe Técnico Completo:** [`docs/INFORME-COMPLETO-RETO4.md`](./docs/INFORME-COMPLETO-RETO4.md) · **Bitácora:** [`BITACORA.md`](./BITACORA.md)
 * **Documentos:** [`E1 RACI`](./docs/01-ficha-reto-raci.md) · [`E2 Arquitectura`](./docs/02-arquitectura-matriz-criticidad.md) · [`E4 Postura`](./docs/03-informe-postura-vulnerabilidades.md) · [`POL-TI-004 v1.1`](./docs/04-politica-uso-aceptable-whitelist.md) · [`Triage 10 Alertas`](./docs/05-triage-10-alertas.md) · [`E5 IRP`](./docs/06-irp-playbook-nist800-61.md) · [`E6 Forense`](./docs/07-informe-forense-custodia.md) · [`E7 Tabletop`](./docs/08-acta-tabletop-mttd-mttr.md) · [`E8 Ejecutivo`](./docs/09-informe-ejecutivo.md) · [`E9 Cápsula`](./docs/10-capsula-concienciacion.md)
 
 ---
 
-## 🛠️ Construido con · 📌 Versión · ✒️ Autores · 📄 Licencia
+## Construido con · Versión · Autores · Licencia
 * **Stack:** [Wazuh 4.8.0](https://wazuh.com/), [GLPI 10.0.16](https://glpi-project.org/), [MariaDB 10.11](https://mariadb.org/), [Docker Compose](https://www.docker.com/) y [FortiGate-VM 7.4.12](https://www.fortinet.com/). **Versión v3.0 (Diciembre 2026)**.
 * **Allan Caballero** (`allan.caballero7588`) – *Arquitectura de Red, Docker (Wazuh/GLPI), Hardening y Listas CDB*
 * **Mery Solis** (`mery.solis7262`) – *Telemetría Wazuh SCA/Syscollector, Triage de Alertas y Priorización de CVEs*
