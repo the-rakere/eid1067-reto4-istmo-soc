@@ -1,3 +1,3 @@
-pool.minexmr-test.local:Pool ficticio de minería XMR (Simulación Reto 4)
-stratum.crypto-lab.local:Dominio ficticio Stratum Mining (Simulación Reto 4)
-xmr.unipacifico-test.local:Indicador CDB de minería laboratorio (Simulación Reto 4)
+pool.minexmr.local:dominio-mineria-ficticio
+stratum.cryptopool.iup:dominio-mineria-ficticio
+xmr-pool.pacifico-test.local:dominio-mineria-ficticio

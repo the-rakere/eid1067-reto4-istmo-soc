@@ -1,8 +1,8 @@
-xmrig:Criptominero no autorizado (MITRE T1496)
-minerd:Criptominero CPU no autorizado (MITRE T1496)
-cpuminer:Criptominero CPU no autorizado (MITRE T1496)
-nicehash:Cliente de minería no autorizado (MITRE T1496)
-anydesk:Acceso remoto no autorizado (POL-TI-004)
-teamviewer:Acceso remoto no autorizado (POL-TI-004)
-utorrent:Cliente P2P prohibido (POL-TI-004)
-bittorrent:Cliente P2P prohibido (POL-TI-004)
+xmrig:cryptominer-prohibido
+minerd:cryptominer-prohibido
+nicehash:cryptominer-prohibido
+utorrent:p2p-no-autorizado
+bittorrent:p2p-no-autorizado
+anydesk:acceso-remoto-no-autorizado
+teamviewer:acceso-remoto-no-autorizado
+netcat-traditional:herramienta-red-no-autorizada
