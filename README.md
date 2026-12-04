@@ -16,6 +16,20 @@
 
 ---
 
+## Marco Regulatorio y Alineación Normativa (NIST CSF 2.0)
+
+> **Declaración de Alineación:** Este repositorio (**`eid1067-reto4-istmo-soc`**) se alinea formalmente con **The NIST Cybersecurity Framework (CSF) 2.0**, publicado el **26 de febrero de 2024** (*NIST Cybersecurity White Paper* **`NIST CSWP 29`**, DOI: `https://doi.org/10.6028/NIST.CSWP.29`, Pág. 27), adjunto en formato PDF íntegro en [`marco-regulatorio/NIST.CSWP.29.pdf`](./marco-regulatorio/NIST.CSWP.29.pdf).
+
+* **Sección 2 (`Fig. 1` y `Fig. 2`, Págs. 3–5):** Define **GOVERN (`GV`)** como el eje central de estrategia, roles y políticas, y **IDENTIFY (`ID`)** como la comprensión de activos (*data, hardware, software, systems, facilities, services, people*) y riesgos.
+* **Sección 3.1 (`Fig. 3`, Págs. 6–7):** Fundamenta los perfiles **Current Profile** vs. **Target Profile** para medir la mejora de postura (`+33 pp` en `UBU-SOC` y `+25 pp` en `WIN-SRV22`).
+* **Sección 5.1 (`Fig. 5`, Págs. 10–11):** Estructura la comunicación de riesgo entre Rectoría (*Executives*), Coordinación TI (*Managers*) y SOC (*Practitioners*).
+* **Apéndice A (`CSF Core`, Págs. 15–22):**
+  * **GOVERN (`GV`, Págs. 16–17):** `GV.OC-01..03` (contexto y Ley 81 de 2019), `GV.RM-06` (priorización de riesgo), `GV.RR-01..02` (Matriz RACI en [`docs/01-ficha-reto-raci.md`](./docs/01-ficha-reto-raci.md)) y `GV.PO-01..02` (Política **`POL-TI-004 v1.1`** en [`docs/04-politica-uso-aceptable-whitelist.md`](./docs/04-politica-uso-aceptable-whitelist.md)).
+  * **IDENTIFY (`ID`, Págs. 18–19):** `ID.AM-01..02` (inventario **GLPI** y **Wazuh `syscollector`**), `ID.AM-03` (red `VMnet8`/`VMnet2`), `ID.AM-05` (matriz CIA en [`docs/02-arquitectura-matriz-criticidad.md`](./docs/02-arquitectura-matriz-criticidad.md)), `ID.RA-01..05` (`151 CVEs` por riesgo) e `ID.IM-01..04` (mejora continua).
+  * **Controles Operativos (`PR`, `DE`, `RS`, Págs. 20–22):** `PR.PS-01/04/05`, `DE.CM-01/09`, `DE.AE-03` (listas CDB y reglas `100401`–`100404`) y `RS.MA-01`, `RS.AN-06/07`, `RS.MI-01` ([`docs/06-irp-playbook-nist800-61.md`](./docs/06-irp-playbook-nist800-61.md)).
+
+---
+
 ## Comenzando
 
 ### Pre-requisitos
