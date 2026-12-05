@@ -119,4 +119,4 @@ Secuencia operativa en **[`paso-a-paso-de-validacion/README.md`](./paso-a-paso-d
 * **Daniela González** (`daniela.gonzalez4945`) – *Gobierno NIST CSF 2.0, Política POL-TI-004 v1.1, Matriz CIA e Informes*
 * **Licencia:** Proyecto académico para **EID1067 – Técnicas de Seguridad Informática I (ITSE)** bajo licencia MIT educativa.
 
-.
+
