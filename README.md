@@ -118,3 +118,5 @@ Secuencia operativa en **[`paso-a-paso-de-validacion/README.md`](./paso-a-paso-d
 * **Mery Solis** (`mery.solis7262`) – *Telemetría Wazuh SCA/Syscollector, Triage de Alertas y Priorización de CVEs*
 * **Daniela González** (`daniela.gonzalez4945`) – *Gobierno NIST CSF 2.0, Política POL-TI-004 v1.1, Matriz CIA e Informes*
 * **Licencia:** Proyecto académico para **EID1067 – Técnicas de Seguridad Informática I (ITSE)** bajo licencia MIT educativa.
+
+.
